@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { cases, experience } from '../data/cases';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout>
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">DEVELOPER EXPERIENCE · AI TRANSFORMATION</p>
+        <h1>Making complex technology <em>human.</em></h1>
+        <p class="lead">I lead teams that turn enterprise complexity into intuitive developer experiences—connecting platform strategy, responsible AI and people leadership.</p>
+        <div class="actions"><a class="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="button secondary" href={base + '/resume/'}>View résumé <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-note"><span class="dot"></span> Senior Developer Content Manager at Sage Intacct</div>
+      </div>
+      <figure class="portrait">
+        <div class="portrait-frame"><img src={base + '/images/rachel-headshot.png'} alt="Rachel Gallegos" width="297" height="296" fetchpriority="high" /></div>
+        <figcaption><strong>Rachel Gallegos</strong><span>Technology & experience leader</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="recognition" aria-labelledby="recognition-title">
+    <div class="shell recognition-inner">
+      <a class="award-seal" href={base+'/images/devportal-award-certificate.jpg'} target="_blank" rel="noopener noreferrer" aria-label="View 2026 DevPortal Award certificate"><img src={base+'/images/devportal-award-certificate.jpg'} alt="" width="1413" height="1998" /></a>
+      <div class="award-copy"><p class="eyebrow">2026 DEVPORTAL AWARDS · WINNER</p><h2 id="recognition-title">Award-winning developer experience</h2><p>Best API Product Microportal Inside a Developer Portal · Sage Intacct Developer Portal</p></div>
+      <a class="text-link pale" href="https://devportalawards.org/winners" target="_blank" rel="noopener noreferrer">Official award ↗</a>
+    </div>
+  </section>
+  <section id="work" class="section shell">
+    <div class="section-heading"><div><p class="eyebrow">SELECTED LEADERSHIP WORK</p><h2>Ideas into impact.</h2></div><p>Three initiatives at the intersection of developer experience, emerging technology and scalable operations.</p></div>
+    <div class="case-grid">
+    {cases.map((item, i) => (
+      <article class="case-card">
+        <a href={base + '/work/' + item.slug + '/'} class={'case-art art-' + i} aria-label={'Read ' + item.title}>
+          {i===0 ? <div class="art-portal" aria-hidden="true"><div class="mini-browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-body"><div class="mini-sidebar"></div><div class="mini-content"><span>Developer experience</span><strong>Build with confidence.</strong><div class="mini-row"><i></i><i></i><i></i></div><div class="mini-line"></div><div class="mini-line short"></div></div></div></div></div> : i===1 ? <div class="art-ai" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><span class="ai-core">AI</span><span class="orb-label label-a">Intent</span><span class="orb-label label-b">Data</span><span class="orb-label label-c">Integration</span></div> : <div class="art-ops" aria-hidden="true"><div class="pipeline"><span>Draft</span><b>→</b><span>Validate</span><b>→</b><span>Review</span></div><div class="code-block"><i></i><i></i><i></i><i></i></div><span class="checkmark">✓</span></div>}
+        </a>
+        <div class="case-content"><p class="case-meta">{item.category} <span>·</span> {item.period}</p><h3><a href={base + '/work/' + item.slug + '/'}>{item.title}</a></h3><p>{item.summary}</p><div class="outcome"><span class="dot"></span>{item.outcome}</div><a class="text-link" href={base+'/work/'+item.slug+'/'}>Read case study <span aria-hidden="true">↗</span></a></div>
+      </article>
+    ))}
+    </div>
+  </section>
+  <section id="about" class="about-section">
+    <div class="shell about-grid">
+      <div><p class="eyebrow">LEADERSHIP PHILOSOPHY</p><h2>Strategy, empathy and execution.</h2><p class="lead">Technology creates value when people can effectively use it. I bring together customer insight, technical fluency and organizational leadership to build experiences that make that possible.</p><a href={base+'/resume/'} class="text-link">Full professional experience ↗</a></div>
+      <div class="principles">
+        <div><span class="principle-icon">↗</span><div><h3>Developer-centered strategy</h3><p>API discovery, onboarding, portal modernization and intuitive developer journeys.</p></div></div>
+        <div><span class="principle-icon">✳</span><div><h3>Responsible AI & automation</h3><p>Docs-as-code, AI-enabled authoring, quality validation and human oversight.</p></div></div>
+        <div><span class="principle-icon">◎</span><div><h3>People & organizational leadership</h3><p>Coaching, cross-functional alignment, governance and delivery.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section shell experience-section">
+    <div class="section-heading"><div><p class="eyebrow">CAREER</p><h2>Experience across enterprise technology.</h2></div><a class="text-link" href={base+'/resume/'}>View full résumé ↗</a></div>
+    <div class="experience-list">
+      {experience.slice(0,4).map(e=><div class="experience-row"><div><h3>{e.company}</h3><span>{e.time}</span></div><div><h4>{e.role}</h4><p>{e.detail}</p></div></div>)}
+    </div>
+  </section>
+  <section id="contact" class="contact-section"><div class="shell contact-inner"><div><p class="eyebrow">LET’S CONNECT</p><h2>Building what’s next.</h2><p>Connect with me to discuss developer experience, AI transformation and technology leadership.</p></div><div class="actions"><a class="button primary" href="https://www.linkedin.com/in/rachelgallegos/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a><a class="button secondary" href="mailto:rachgallego@gmail.com">Email me ↗</a></div></div></section>
+</Layout>
