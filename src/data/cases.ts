@@ -41,6 +41,20 @@ export const cases = [
     ],
     result:'Strengthened the focus on predictable delivery and quality through governance, planning and automation initiatives. No confidential operational metrics or unverified efficiency claims are included.',
     evidence:[], learning:'Automation creates durable value when it is supported by governance, clear ownership and human judgment.'
+  },
+  {
+    slug:'status-pro-agent', category:'AI transformation', period:'2026', title:'Status Pro Agent: leadership intelligence',
+    summary:'Designing an AI-powered agent to transform fragmented status updates into decision-ready leadership briefings.',
+    outcome:'Leadership intelligence prototype', type:'Exploratory prototype',
+    challenge:'Leaders need to understand what changed, how work aligns with strategic goals, and where intervention is needed without manually piecing together multiple project updates.',
+    role:'Designed and prototyped the Status Pro Agent, translating executive reporting needs into a structured AI-assisted briefing experience.',
+    approach:[
+      ['Start with leadership decisions','Defined a briefing structure focused on noteworthy changes, strategic relevance, risks, decisions and next actions.'],
+      ['Connect status to strategy','Designed the synthesis around general project updates, objectives and milestones, rather than simply generating summaries.'],
+      ['Keep human judgment central','Designed for review of source-backed statements, explicit uncertainty and clear separation between reported facts and suggested next steps.']
+    ],
+    result:'The prototype illustrates a repeatable approach to synthesizing project information into concise, decision-oriented briefings. This is a design and prototyping case study, not a claim of production rollout or measured business impact.',
+    evidence:[], learning:'Effective leadership intelligence is not about more reporting. It is about surfacing the information leaders need to make informed decisions, with accountable human oversight.'
   }
 ];
 export const experience = [
